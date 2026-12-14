@@ -50,14 +50,14 @@ export function Header() {
             className={cn(
               "flex h-[var(--header-h)] items-center justify-between gap-3 rounded-full border pl-2.5 pr-1.5 transition-[background-color,border-color,box-shadow] duration-300 sm:pl-3 sm:pr-2",
               scrolled
-                ? "glass border-line shadow-[0_12px_40px_-16px_rgb(0_0_0/0.5)]"
+                ? "glass border-line shadow-[0_12px_40px_-16px_rgb(2_8_20/0.5)]"
                 : "border-transparent bg-transparent",
             )}
           >
             <a href="#main" onClick={handleAnchorClick} className="pressable flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label={`${site.name}, inicio`}>
               <Monogram />
               <span className="hidden font-serif text-[1.0625rem] font-semibold tracking-tight text-fg min-[360px]:inline">
-                Molina <span className="text-accent-text">&amp;</span> Asociados
+                JMJ <span className="text-accent-text">Contadores</span>
               </span>
             </a>
 

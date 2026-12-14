@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════
---  Molina & Asociados · Tabla de leads del formulario de contacto
+--  JMJ Contadores · Tabla de leads del formulario de contacto
 --  Pegar completo en Supabase → SQL Editor → Run.
 --  Es idempotente: puedes ejecutarlo más de una vez sin romper nada.
 -- ════════════════════════════════════════════════════════════════════

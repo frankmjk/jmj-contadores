@@ -1,31 +1,28 @@
-import { ArrowUpRight, Clock, MapPin, MessageCircle, Mail } from "lucide-react";
+import { ArrowUpRight, Clock, Globe, Handshake, Mail, MessageCircle, type LucideIcon } from "lucide-react";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { site, whatsappHref } from "@/lib/site";
 
+type Item = { icon: LucideIcon; label: string; value: string; detail?: string; href?: string; external?: boolean };
+
 export function Contact() {
   const { contact } = site;
-  const a = contact.address;
 
-  const items = [
+  const items: Item[] = [
     {
       icon: MessageCircle,
       label: "WhatsApp",
       value: contact.phoneDisplay,
+      detail: "Escríbenos o llámanos",
       href: whatsappHref(),
       external: true,
     },
     ...(contact.email
-      ? [{ icon: Mail, label: "Correo", value: contact.email, href: `mailto:${contact.email}`, external: false }]
+      ? [{ icon: Mail, label: "Correo", value: contact.email, href: `mailto:${contact.email}` } satisfies Item]
       : []),
-    {
-      icon: MapPin,
-      label: "Oficina",
-      value: `${a.street}, ${a.district}, ${a.city}`,
-      href: contact.mapLink,
-      external: true,
-    },
+    { icon: Globe, label: "Oficina", value: contact.office, detail: contact.officeDetail },
+    { icon: Handshake, label: "Reuniones presenciales", value: contact.inPerson },
     { icon: Clock, label: "Tiempo de respuesta", value: contact.responseTime },
   ];
 
@@ -39,25 +36,27 @@ export function Contact() {
           lead="Cuéntanos sobre tu empresa y te respondemos en menos de 24 horas hábiles."
         />
 
-        <div className="mt-14 grid gap-6 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+        {/* items-stretch: la columna de datos toma la altura del formulario, sin huecos */}
+        <div className="mt-14 grid items-stretch gap-6 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
           {/* Formulario primero en móvil: es la acción principal */}
           <Reveal className="lg:order-2">
-            <div className="rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-8 lg:p-10">
+            <div className="h-full rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-8 lg:p-10">
               <ContactForm />
             </div>
           </Reveal>
 
-          <Reveal delay={0.08} className="flex flex-col gap-6 lg:order-1">
-            <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line">
-              {items.map(({ icon: Icon, label, value, href, external }) => {
+          <Reveal delay={0.08} className="lg:order-1">
+            <ul className="flex h-full flex-col gap-px overflow-hidden rounded-3xl border border-line bg-line">
+              {items.map(({ icon: Icon, label, value, detail, href, external }) => {
                 const content = (
                   <>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line-gold text-accent-text">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line-gold bg-[rgb(202_154_86/0.06)] text-accent-text">
                       <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-medium uppercase tracking-[0.14em] text-subtle">{label}</span>
-                      <span className="mt-1 block text-[0.9375rem] text-fg">{value}</span>
+                      <span className="mt-1 block text-[0.9875rem] font-medium text-fg">{value}</span>
+                      {detail && <span className="mt-0.5 block text-sm text-muted">{detail}</span>}
                     </span>
                     {href && (
                       <ArrowUpRight
@@ -68,33 +67,22 @@ export function Contact() {
                   </>
                 );
                 return (
-                  <li key={label} className="bg-surface">
+                  <li key={label} className="flex flex-1 bg-surface">
                     {href ? (
                       <a
                         href={href}
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group flex items-center gap-4 p-5 transition-colors hover:bg-[rgb(202_154_86/0.05)]"
+                        className="group flex w-full items-center gap-4 p-5 transition-colors hover:bg-[rgb(202_154_86/0.05)] sm:px-6"
                       >
                         {content}
                       </a>
                     ) : (
-                      <div className="flex items-center gap-4 p-5">{content}</div>
+                      <div className="flex w-full items-center gap-4 p-5 sm:px-6">{content}</div>
                     )}
                   </li>
                 );
               })}
             </ul>
-
-            <div className="relative min-h-[260px] flex-1 overflow-hidden rounded-3xl border border-line bg-surface sm:min-h-[320px]">
-              <iframe
-                title={`Mapa: ${site.name}, ${a.street}, ${a.district}`}
-                src={contact.mapEmbedSrc}
-                className="map-frame absolute inset-0 size-full border-0"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            </div>
           </Reveal>
         </div>
       </Container>

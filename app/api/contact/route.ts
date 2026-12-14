@@ -15,7 +15,7 @@ const RATE_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 }; // 5 envíos cada 10 
 const json = (body: Record<string, unknown>, status = 200, headers?: HeadersInit) =>
   NextResponse.json(body, { status, headers });
 
-/** "servicio:fiscal" | "plan:pyme" | "otro" → columnas legibles servicio / plan */
+/** "servicio:tributaria" | "plan:pyme" | "otro" → columnas legibles servicio / plan */
 function splitTopic(value: string): { servicio: string | null; plan: string | null } {
   if (!value) return { servicio: null, plan: null };
   const [kind, id] = value.split(":");

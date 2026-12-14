@@ -26,7 +26,7 @@ Copia `.env.example` como `.env.local` en la raíz del proyecto y complétalo:
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → API → **Project URL** |
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API → **service_role** (secreta) |
 | `RESEND_API_KEY` | Resend → API Keys |
-| `CONTACT_FROM_EMAIL` | Remitente, por ejemplo `Molina & Asociados <onboarding@resend.dev>` |
+| `CONTACT_FROM_EMAIL` | Remitente, por ejemplo `JMJ Contadores <onboarding@resend.dev>` |
 | `CONTACT_TO_EMAIL` | Bandeja del estudio que recibe las consultas |
 | `IP_HASH_SALT` | Opcional: cualquier texto largo y aleatorio |
 

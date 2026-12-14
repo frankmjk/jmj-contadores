@@ -81,7 +81,7 @@ export function MobileSheet({ open, onClose, active }: Props) {
           <motion.div
             aria-hidden
             onClick={onClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[rgb(4_10_24/0.72)] backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.3, ease: "easeOut" } }}
             exit={{ opacity: 0, transition: { duration: duration.sheetOut, ease: "easeOut" } }}
@@ -103,7 +103,7 @@ export function MobileSheet({ open, onClose, active }: Props) {
               opacity: reduce ? 0 : 1,
               transition: { duration: duration.sheetOut, ease: ease.drawer },
             }}
-            className="glass absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[28px] border-t border-line-gold px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_60px_-20px_rgb(0_0_0/0.7)] [background:color-mix(in_oklab,var(--surface)_92%,transparent)]"
+            className="glass absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[28px] border-t border-line-gold px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_60px_-20px_rgb(2_8_20/0.7)] [background:color-mix(in_oklab,var(--surface)_92%,transparent)]"
           >
             <div className="flex justify-center pb-2" aria-hidden>
               <span className="h-1.5 w-11 rounded-full bg-[color-mix(in_oklab,var(--fg)_22%,transparent)]" />

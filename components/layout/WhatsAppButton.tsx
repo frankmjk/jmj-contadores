@@ -28,7 +28,7 @@ export function WhatsAppButton() {
           exit={{ opacity: 0, scale: 0.9, y: 12, transition: { duration: 0.18, ease: ease.out } }}
           transition={{ type: "spring", duration: 0.5, bounce: 0.2 }}
           whileTap={{ scale: 0.95 }}
-          className="group glass fixed z-40 flex h-14 items-center gap-2.5 rounded-full border border-line-gold pl-4 pr-4 text-accent-text shadow-[0_16px_40px_-12px_rgb(0_0_0/0.55),0_0_0_1px_rgb(202_154_86/0.08)] transition-[border-color,box-shadow,color] duration-200 hover:border-accent hover:text-champagne hover:shadow-[0_16px_40px_-12px_rgb(0_0_0/0.55),0_0_28px_-6px_rgb(202_154_86/0.55)] sm:pr-5"
+          className="group glass fixed z-40 flex h-14 items-center gap-2.5 rounded-full border border-line-gold pl-4 pr-4 text-accent-text shadow-[0_16px_40px_-12px_rgb(2_8_20/0.55),0_0_0_1px_rgb(202_154_86/0.08)] transition-[border-color,box-shadow,color] duration-200 hover:border-accent hover:text-champagne hover:shadow-[0_16px_40px_-12px_rgb(2_8_20/0.55),0_0_28px_-6px_rgb(202_154_86/0.55)] sm:pr-5"
           style={{
             right: "max(1rem, env(safe-area-inset-right))",
             bottom: "max(1rem, calc(env(safe-area-inset-bottom) + 0.75rem))",

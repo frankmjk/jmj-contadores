@@ -67,9 +67,12 @@ function Core({ light }: { light: boolean }) {
     <group ref={outer}>
       <mesh geometry={solid}>
         <meshStandardMaterial
-          color={light ? "#f1e2c6" : "#3a2c1a"}
-          metalness={0.55}
-          roughness={0.38}
+          color={light ? "#f1e2c6" : "#1a2e52"}
+          // Sin mapa de entorno, un metal oscuro se ve negro: el emisivo mantiene el azul marino
+          emissive="#0d1b33"
+          emissiveIntensity={light ? 0 : 0.9}
+          metalness={light ? 0.55 : 0.35}
+          roughness={light ? 0.38 : 0.45}
           flatShading
           transparent
           opacity={light ? 0.4 : 0.92}
@@ -216,7 +219,9 @@ export default function HeroScene({ density, light, reduced, interactive }: Scen
       >
         {/* Si el equipo no sostiene los fps, baja la resolución en lugar de tartamudear */}
         <PerformanceMonitor onDecline={() => setDpr(1)} />
-        <ambientLight intensity={light ? 0.9 : 0.35} />
+        <ambientLight intensity={light ? 0.9 : 0.4} color={light ? "#ffffff" : "#9fb4dc"} />
+        {/* Niebla del color del fondo: las partículas lejanas se funden con el azul marino */}
+        {!light && <fog attach="fog" args={["#071122", 9, 16]} />}
         <directionalLight position={[4, 5, 6]} intensity={light ? 1.4 : 2.2} color="#DFBA7D" />
         <pointLight position={[-5, -2, 3]} intensity={18} color="#CA9A56" distance={14} />
         <Rig interactive={interactive}>

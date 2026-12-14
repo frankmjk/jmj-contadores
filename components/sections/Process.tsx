@@ -33,7 +33,7 @@ export function Process() {
         <SectionHeading
           id="proceso-title"
           eyebrow="Cómo trabajamos"
-          title="Más de 10 años acompañando pymes y emprendedores"
+          title="10 años acompañando pymes y emprendedores"
           lead="Somos contadores colegiados que traducen las normas tributarias al lenguaje de tu negocio. 100% en remoto, con reportes mensuales y respuesta directa por WhatsApp o correo."
         />
 

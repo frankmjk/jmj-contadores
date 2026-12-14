@@ -13,6 +13,6 @@ export function getClientIp(request: Request): string {
  * Sin sal configurada se usa una por defecto (sirve para pruebas, no para producción).
  */
 export function hashIp(ip: string): string {
-  const salt = process.env.IP_HASH_SALT || "molina-dev-salt";
+  const salt = process.env.IP_HASH_SALT || "jmj-dev-salt";
   return createHash("sha256").update(`${salt}:${ip}`).digest("hex");
 }

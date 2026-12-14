@@ -9,7 +9,7 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { SELECT_TOPIC_EVENT } from "@/lib/events";
 import { handleAnchorClick } from "@/lib/scroll";
 import { plans, pricingNote } from "@/lib/site";
-import { cn, formatSoles } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 
 /** Lleva al formulario y preselecciona el plan elegido. */
@@ -30,7 +30,7 @@ export function Pricing() {
           id="planes-title"
           eyebrow="Planes mensuales"
           title="Un plan según tu régimen tributario"
-          lead="Honorarios claros desde el primer mes. Elige el punto de partida y lo ajustamos a tu volumen real."
+          lead="Elige el plan que corresponde a tu régimen y te enviamos una cotización a la medida de tu volumen de operaciones."
         />
 
         <motion.ul
@@ -59,14 +59,14 @@ export function Pricing() {
                     )}
                   </div>
                   <p className="mt-2 text-sm font-medium text-accent-text">{plan.regime}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{plan.audience}</p>
+                  {/* Altura fija de 2 líneas: "Consultar plan" queda alineado en las 3 tarjetas */}
+                  <p className="mt-3 text-sm leading-relaxed text-muted lg:min-h-[2.875rem]">{plan.audience}</p>
 
-                  <div className="mt-7 flex items-end gap-2 border-t border-line pt-7">
-                    <div>
-                      {plan.pricePrefix && <span className="block text-xs text-subtle">{plan.pricePrefix}</span>}
-                      <span className="type-price font-serif font-semibold text-fg">{formatSoles(plan.price)}</span>
-                    </div>
-                    <span className="pb-1.5 text-sm text-muted">/ mes</span>
+                  <div className="mt-7 border-t border-line pt-7">
+                    <span className="block text-xs font-medium uppercase tracking-[0.14em] text-subtle">
+                      Honorario mensual
+                    </span>
+                    <span className="type-plan-cta mt-2.5 block font-serif font-semibold text-fg">Consultar plan</span>
                   </div>
 
                   <ul className="mt-7 grid gap-3 text-[0.9375rem]">
@@ -89,7 +89,7 @@ export function Pricing() {
                       }}
                       className={buttonClasses(plan.featured ? "primary" : "outline", "lg", "w-full")}
                     >
-                      Consultar este plan
+                      Solicitar cotización
                       <ArrowRight className="size-4" strokeWidth={2} aria-hidden />
                     </a>
                   </div>

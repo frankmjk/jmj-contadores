@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpenText, Building2, Calculator, Check, ShieldCheck, UsersRound, type LucideIcon } from "lucide-react";
+import { BookOpenText, Calculator, Check, UsersRound, type LucideIcon } from "lucide-react";
 import { useStaggerVariants } from "@/components/ui/Reveal";
 import { Container, SectionHeading } from "@/components/ui/SectionHeading";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -9,15 +9,13 @@ import { services, type ServiceIcon } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const icons: Record<ServiceIcon, LucideIcon> = {
-  fiscal: Calculator,
+  tributaria: Calculator,
   contabilidad: BookOpenText,
-  auditoria: ShieldCheck,
-  constitucion: Building2,
   planillas: UsersRound,
 };
 
-/* Bento de 6 columnas: 2 tarjetas anchas arriba, 3 abajo. Sin huérfanas en ningún ancho. */
-const span = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "md:col-span-2 lg:col-span-2"];
+/* 3 columnas iguales en escritorio; en tablet 2 + 1 a todo el ancho (sin huérfana); 1 columna en móvil. */
+const span = ["", "", "md:col-span-2 lg:col-span-1"];
 
 export function Services() {
   const variants = useStaggerVariants();
@@ -28,18 +26,17 @@ export function Services() {
           id="servicios-title"
           eyebrow="Qué hacemos"
           title="Servicios para cada etapa de tu negocio"
-          lead="Desde la constitución hasta la auditoría, con un equipo que responde tus dudas en el día."
+          lead="Tributación, contabilidad y planillas en manos de un equipo que responde tus dudas en el día."
         />
 
         <motion.ul
-          className="mt-14 grid gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-6 lg:gap-5"
+          className="mt-14 grid gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-5"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
         >
           {services.map((s, i) => {
             const Icon = icons[s.icon];
-            const wide = i < 2;
             return (
               <motion.li key={s.id} custom={i} variants={variants} className={cn(span[i])}>
                 <SpotlightCard className="p-6 sm:p-8">
@@ -53,7 +50,7 @@ export function Services() {
                       </span>
                     </div>
                     <h3 className="type-h3 mt-7 font-semibold text-fg">{s.title}</h3>
-                    <p className={cn("mt-3 leading-relaxed text-muted", wide && "lg:max-w-md")}>{s.description}</p>
+                    <p className="mt-3 leading-relaxed text-muted">{s.description}</p>
                     <ul className="mt-6 grid gap-2.5 border-t border-line pt-5 text-sm text-fg/85">
                       {s.points.map((p) => (
                         <li key={p} className="flex items-start gap-2.5">

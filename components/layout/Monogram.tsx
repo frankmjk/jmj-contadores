@@ -9,7 +9,7 @@ export function Monogram({ className }: { className?: string }) {
         className,
       )}
     >
-      M&amp;A
+      JMJ
     </span>
   );
 }

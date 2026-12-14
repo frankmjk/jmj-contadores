@@ -5,30 +5,32 @@
 
 /* ───────────────────────────── Tokens de marca ───────────────────────────── */
 :root {
-  /* Paleta Molina (fija) */
-  --molina-black: #000000;
-  --molina-carbon: #121212;
-  --molina-gold: #ca9a56;
-  --molina-champagne: #dfba7d;
-  --molina-bronze: #9a7032;
-  --molina-ivory: #f8f7f4;
+  /* Paleta JMJ (fija): azul marino ejecutivo + dorado */
+  --jmj-navy: #071122;        /* fondo principal */
+  --jmj-navy-surface: #0d1b33; /* tarjetas y superficies */
+  --jmj-navy-deep: #0a1629;   /* secciones alternas */
+  --jmj-navy-line: #1a2e52;   /* bordes sutiles */
+  --jmj-gold: #ca9a56;
+  --jmj-champagne: #dfba7d;
+  --jmj-bronze: #9a7032;
+  --jmj-ivory: #f8f7f4;
 
   /* Modo claro (semánticos) */
-  --bg: var(--molina-ivory);
+  --bg: var(--jmj-ivory);
   --surface: #ffffff;
   --surface-2: #f1efea;
-  --fg: #121212;
-  --muted: rgb(18 18 18 / 0.66);
-  --subtle: rgb(18 18 18 / 0.48);
-  --line: rgb(18 18 18 / 0.1);
+  --fg: #0b1730;
+  --muted: rgb(11 23 48 / 0.7);
+  --subtle: rgb(11 23 48 / 0.52);
+  --line: rgb(11 23 48 / 0.11);
   --line-gold: rgb(154 112 50 / 0.32);
-  --accent: var(--molina-gold);
-  --accent-hover: var(--molina-champagne);
-  --accent-text: var(--molina-bronze);
-  --on-accent: #121212;
+  --accent: var(--jmj-gold);
+  --accent-hover: var(--jmj-champagne);
+  --accent-text: var(--jmj-bronze);
+  --on-accent: var(--jmj-navy);
   --glass: rgb(248 247 244 / 0.72);
   --glow: rgb(202 154 86 / 0.22);
-  --shadow: 0 1px 2px rgb(18 18 18 / 0.04), 0 12px 32px -12px rgb(18 18 18 / 0.12);
+  --shadow: 0 1px 2px rgb(11 23 48 / 0.05), 0 12px 32px -12px rgb(11 23 48 / 0.14);
 
   /* Movimiento (Emil Kowalski) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -40,19 +42,19 @@
 }
 
 .dark {
-  --bg: var(--molina-black);
-  --surface: var(--molina-carbon);
-  --surface-2: #0b0b0b;
-  --fg: #f3efe7;
-  --muted: rgb(243 239 231 / 0.64);
-  --subtle: rgb(243 239 231 / 0.44);
-  --line: rgb(255 255 255 / 0.08);
-  --line-gold: rgb(202 154 86 / 0.28);
-  --accent-text: var(--molina-gold);
-  --on-accent: #000000;
-  --glass: rgb(18 18 18 / 0.62);
-  --glow: rgb(202 154 86 / 0.18);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 48px -24px rgb(0 0 0 / 0.8);
+  --bg: var(--jmj-navy);
+  --surface: var(--jmj-navy-surface);
+  --surface-2: var(--jmj-navy-deep);
+  --fg: #f4f1ea;
+  --muted: rgb(226 232 243 / 0.72);
+  --subtle: rgb(226 232 243 / 0.54);
+  --line: var(--jmj-navy-line);
+  --line-gold: rgb(202 154 86 / 0.32);
+  --accent-text: var(--jmj-gold);
+  --on-accent: var(--jmj-navy);
+  --glass: rgb(13 27 51 / 0.66);
+  --glow: rgb(202 154 86 / 0.16);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(2 7 18 / 0.85);
   color-scheme: dark;
 }
 
@@ -161,9 +163,9 @@
     font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
     line-height: 1;
   }
-  .type-price {
-    font-size: clamp(2.5rem, 2.1rem + 1.6vw, 3.5rem);
-    line-height: 1;
+  .type-plan-cta {
+    font-size: clamp(1.75rem, 1.55rem + 0.8vw, 2.25rem);
+    line-height: 1.1;
   }
 
   .eyebrow {
@@ -219,12 +221,12 @@
       transparent 70%
     );
     -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
     transition: opacity 300ms ease;
@@ -267,10 +269,6 @@
       opacity 260ms ease 60ms;
   }
 
-  /* Mapa: tono sobrio en modo oscuro */
-  .dark .map-frame {
-    filter: grayscale(1) invert(0.92) contrast(0.88) brightness(0.92);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,37 +1,31 @@
 /**
  * Contenido editable del sitio.
- * Todo el texto, precios y datos de contacto viven aquí para que puedas
+ * Todo el texto, planes y datos de contacto viven aquí para que puedas
  * cambiarlos sin tocar los componentes.
  */
 
 export const site = {
-  name: "Molina & Asociados",
-  shortName: "M&A",
+  name: "JMJ Contadores",
+  shortName: "JMJ",
   tagline: "Contadores públicos colegiados",
   description:
-    "Estudio contable en Perú: asesoría fiscal, contabilidad, planillas y auditorías para pymes y emprendedores. Atención 100% online.",
+    "Estudio contable en Perú: asesoría tributaria, outsourcing contable y outsourcing de planillas para pymes y emprendedores. Atención 100% online.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   contact: {
     whatsappNumber: "51967731927",
     phoneDisplay: "+51 967 731 927",
     /** Déjalo vacío para ocultarlo en la web */
     email: "",
-    address: {
-      street: "Pasaje 23 Mz. VI - Lt. 39",
-      district: "Villa El Salvador",
-      city: "Lima",
-      postalCode: "15816",
-      country: "Perú",
-    },
+    /** Modalidad de atención: el estudio no tiene oficina física abierta al público */
+    office: "Oficina Online",
+    officeDetail: "Atención en todo el Perú",
+    /** Reuniones presenciales: siempre previa coordinación y en la oficina del cliente */
+    inPerson: "Previa coordinación, en la oficina del cliente",
     responseTime: "Respuesta en menos de 24 horas hábiles",
-    mapEmbedSrc:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d487.437800205296!2d-76.9250614704631!3d-12.21422424968731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105b9561a0616e9%3A0x2fedf4629760ad2a!2sPasaje%2023%20Mz.VI%20-%20Lt.39%2C%20Villa%20EL%20Salvador%2015816!5e0!3m2!1ses!2spe!4v1783395490924!5m2!1ses!2spe",
-    mapLink:
-      "https://www.google.com/maps/search/?api=1&query=Pasaje+23+Mz.+VI+Lt.+39+Villa+El+Salvador+Lima",
   },
 } as const;
 
-export const whatsappHref = (text = "Hola, quisiera agendar una consulta con Molina & Asociados.") =>
+export const whatsappHref = (text = "Hola, quisiera agendar una consulta con JMJ Contadores.") =>
   `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 export const nav = [
@@ -45,12 +39,12 @@ export const nav = [
 export type SectionId = (typeof nav)[number]["id"];
 
 export const metrics = [
-  { value: 10, prefix: "+", suffix: "", label: "años de experiencia" },
+  { value: 10, prefix: "", suffix: "", label: "años de experiencia" },
   { value: 100, prefix: "", suffix: "%", label: "atención remota" },
-  { text: "SUNAT", label: "y SMV al día" },
+  { text: "SUNAT", label: "Vencimiento de obligaciones tributarias" },
 ] as const;
 
-export type ServiceIcon = "fiscal" | "contabilidad" | "auditoria" | "constitucion" | "planillas";
+export type ServiceIcon = "tributaria" | "contabilidad" | "planillas";
 
 export const services: {
   id: string;
@@ -60,9 +54,9 @@ export const services: {
   points: string[];
 }[] = [
   {
-    id: "fiscal",
-    icon: "fiscal",
-    title: "Asesoría fiscal",
+    id: "tributaria",
+    icon: "tributaria",
+    title: "Asesoría tributaria",
     description:
       "Planificamos tu carga tributaria conforme a la legislación vigente, sin dejar de cumplir con SUNAT.",
     points: ["Declaraciones mensuales de IGV y Renta", "Planeamiento tributario", "Atención de fiscalizaciones"],
@@ -70,32 +64,17 @@ export const services: {
   {
     id: "contabilidad",
     icon: "contabilidad",
-    title: "Contabilidad empresarial",
+    title: "Outsourcing contable",
     description:
-      "Libros y estados financieros claros, ordenados y al día para que tomes mejores decisiones.",
+      "Llevamos tu contabilidad completa: libros y estados financieros claros, ordenados y al día para que tomes mejores decisiones.",
     points: ["Libros electrónicos PLE y SIRE", "Estados financieros mensuales", "Conciliaciones bancarias"],
-  },
-  {
-    id: "auditoria",
-    icon: "auditoria",
-    title: "Auditorías",
-    description:
-      "Revisamos tus procesos financieros para darte control, transparencia y respaldo ante terceros.",
-    points: ["Auditoría financiera y tributaria", "Evaluación de control interno", "Informes para bancos y socios"],
-  },
-  {
-    id: "constitucion",
-    icon: "constitucion",
-    title: "Constitución de empresas",
-    description:
-      "Te acompañamos a formalizar tu negocio: minuta, RUC, licencias y registros desde cero.",
-    points: ["Minuta y escritura pública", "Inscripción en SUNARP y RUC", "Licencia municipal"],
   },
   {
     id: "planillas",
     icon: "planillas",
-    title: "Planillas y RR.HH.",
-    description: "Cálculo de planillas, beneficios sociales y cumplimiento laboral para tu equipo.",
+    title: "Outsourcing de planillas",
+    description:
+      "Nos encargamos de tu planilla de punta a punta: cálculo, beneficios sociales y cumplimiento laboral de tu equipo.",
     points: ["PLAME y T-Registro", "CTS, gratificaciones y vacaciones", "Boletas y liquidaciones"],
   },
 ];
@@ -105,9 +84,6 @@ export type Plan = {
   name: string;
   regime: string;
   audience: string;
-  /** Precio referencial mensual en soles. Edítalo libremente. */
-  price: number;
-  pricePrefix?: string;
   featured?: boolean;
   features: string[];
 };
@@ -118,7 +94,6 @@ export const plans: Plan[] = [
     name: "Emprendedor",
     regime: "Nuevo RUS",
     audience: "Para personas con negocio que recién se formalizan.",
-    price: 99,
     features: [
       "Pago mensual de la cuota del Nuevo RUS",
       "Control de tus límites de ingresos y compras",
@@ -132,12 +107,11 @@ export const plans: Plan[] = [
     name: "Pyme",
     regime: "RER · Régimen MYPE Tributario",
     audience: "Para pequeñas y medianas empresas en crecimiento.",
-    price: 349,
     featured: true,
     features: [
       "Contabilidad completa y libros electrónicos",
       "Declaraciones mensuales de IGV y Renta",
-      "Planilla de hasta 5 trabajadores",
+      "Outsourcing de planillas (hasta 5 trabajadores)",
       "Declaración jurada anual",
       "Reporte financiero mensual",
       "Contador asignado",
@@ -148,13 +122,11 @@ export const plans: Plan[] = [
     name: "Corporativo",
     regime: "Régimen General",
     audience: "Para empresas con mayor volumen y estructura.",
-    price: 899,
-    pricePrefix: "Desde",
     features: [
       "Estados financieros y análisis mensual",
       "Planeamiento tributario anual",
-      "Planillas sin límite de trabajadores",
-      "Auditoría preventiva semestral",
+      "Outsourcing de planillas sin límite de trabajadores",
+      "Revisión tributaria preventiva semestral",
       "Reunión mensual de cierre",
       "Atención prioritaria",
     ],
@@ -162,7 +134,7 @@ export const plans: Plan[] = [
 ];
 
 export const pricingNote =
-  "Precios referenciales en soles, no incluyen IGV. El monto final depende del volumen de operaciones y lo confirmamos tras el diagnóstico gratuito.";
+  "Cada plan se cotiza según el volumen de operaciones de tu empresa. Te enviamos la propuesta después del diagnóstico gratuito, sin compromiso.";
 
 export const steps = [
   {
@@ -190,11 +162,7 @@ export const faqs = [
   },
   {
     q: "¿La atención es remota o necesito ir a una oficina?",
-    a: "Trabajamos 100% online. Coordinamos por videollamada, correo o WhatsApp, según lo que te acomode, y compartimos tus reportes de forma segura.",
-  },
-  {
-    q: "¿Pueden ayudarme a formalizar un negocio nuevo?",
-    a: "Sí. Te acompañamos desde la constitución de la empresa (minuta, SUNARP y RUC) hasta tu primera declaración de impuestos.",
+    a: "Trabajamos 100% online: coordinamos por videollamada, correo o WhatsApp, según lo que te acomode, y compartimos tus reportes de forma segura. Si necesitas una reunión presencial, la agendamos previa coordinación y el lugar de reunión siempre será en tu oficina.",
   },
   {
     q: "¿Qué pasa si SUNAT me notifica o me fiscaliza?",

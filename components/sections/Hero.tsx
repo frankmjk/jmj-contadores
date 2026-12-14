@@ -10,6 +10,7 @@ import { Container } from "@/components/ui/SectionHeading";
 import { useFinePointer, useMediaQuery } from "@/hooks/useMediaQuery";
 import { ease } from "@/lib/motion";
 import { metrics, site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 // Three.js solo se descarga en el cliente y después del contenido crítico
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
@@ -35,7 +36,7 @@ export function Hero() {
     >
       {/* Fondo: halo dorado estático (también es el fallback si WebGL no está disponible) */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
-        <div className="absolute right-[-20%] top-[8%] size-[min(110vw,900px)] rounded-full bg-[radial-gradient(closest-side,rgb(202_154_86/0.16),transparent)] lg:right-[-6%]" />
+        <div className="absolute right-[-20%] top-[8%] size-[min(110vw,900px)] rounded-full bg-[radial-gradient(closest-side,rgb(202_154_86/0.16),transparent)] lg:right-[-6%] dark:bg-[radial-gradient(closest-side,rgb(38_70_132/0.42),rgb(202_154_86/0.05)_60%,transparent)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
       </div>
 
@@ -58,8 +59,8 @@ export function Hero() {
           </motion.h1>
 
           <motion.p {...item(0.38, reduce)} className="type-lead mt-6 max-w-[34rem] text-muted">
-            Asesoría fiscal, contabilidad, planillas y auditorías para pymes y emprendedores en Perú que quieren
-            crecer sin sorpresas ni multas de SUNAT.
+            Asesoría tributaria, outsourcing contable y outsourcing de planillas para pymes y emprendedores en Perú
+            que quieren crecer sin sorpresas ni multas de SUNAT.
           </motion.p>
 
           <motion.div {...item(0.5, reduce)} className="mt-9 flex flex-col gap-3 min-[420px]:flex-row">
@@ -79,10 +80,17 @@ export function Hero() {
         <motion.ul
           {...item(0.65, reduce)}
           aria-label="Datos del estudio"
-          className="grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-[color-mix(in_oklab,var(--surface)_55%,transparent)] backdrop-blur-md sm:max-w-2xl"
+          className="grid grid-cols-2 rounded-2xl border border-line bg-[color-mix(in_oklab,var(--surface)_55%,transparent)] backdrop-blur-md sm:max-w-3xl sm:grid-cols-[1fr_1fr_1.6fr]"
         >
-          {metrics.map((m) => (
-            <li key={m.label} className="flex min-w-0 flex-col gap-1.5 px-3 py-4 sm:px-6 sm:py-5">
+          {metrics.map((m, i) => (
+            <li
+              key={m.label}
+              className={cn(
+                "flex min-w-0 flex-col gap-1.5 border-line px-4 py-4 sm:px-6 sm:py-5",
+                i === 1 && "border-l",
+                i === 2 && "col-span-2 border-t sm:col-span-1 sm:border-l sm:border-t-0",
+              )}
+            >
               <span className="type-metric flex items-center gap-1.5 font-serif font-semibold text-accent-text">
                 {"value" in m ? (
                   <Counter value={m.value} prefix={m.prefix} suffix={m.suffix} />

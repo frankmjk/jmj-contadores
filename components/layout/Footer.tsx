@@ -4,7 +4,6 @@ import { Monogram } from "./Monogram";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { address } = site.contact;
   return (
     <footer className="border-t border-line pb-28 pt-16 sm:pb-16">
       <Container>
@@ -15,7 +14,7 @@ export function Footer() {
               <span className="font-serif text-lg font-semibold text-fg">{site.name}</span>
             </div>
             <p className="mt-5 text-sm leading-relaxed text-muted">
-              {site.tagline}. Contabilidad, tributación y planillas para pymes y emprendedores en todo el Perú.
+              {site.tagline}. Asesoría tributaria, outsourcing contable y de planillas para pymes y emprendedores en todo el Perú.
             </p>
           </div>
 
@@ -61,7 +60,7 @@ export function Footer() {
             © {year} {site.name}. Todos los derechos reservados.
           </p>
           <p>
-            {address.street}, {address.district}, {address.city}
+            {site.contact.office} · {site.contact.officeDetail}
           </p>
         </div>
       </Container>

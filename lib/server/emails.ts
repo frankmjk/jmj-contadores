@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 /* ──────────────────────────────────────────────────────────────
    Correos transaccionales: HTML en tablas con estilos en línea
    (lo único que respetan Gmail, Outlook y Apple Mail por igual).
-   Negro #000000, carbón #121212, dorado #CA9A56.
+   Azul marino #071122, superficie #0D1B33, bordes #1A2E52, dorado #CA9A56.
    ────────────────────────────────────────────────────────────── */
 
 export type LeadEmailData = {
@@ -19,13 +19,13 @@ export type LeadEmailData = {
 };
 
 const C = {
-  black: "#000000",
-  carbon: "#121212",
-  line: "#2a2a2a",
+  navy: "#071122",
+  surface: "#0D1B33",
+  line: "#1A2E52",
   gold: "#CA9A56",
   champagne: "#DFBA7D",
   text: "#F3EFE7",
-  muted: "#A8A29A",
+  muted: "#AEB8CC",
 };
 const SERIF = "Lora, Georgia, 'Times New Roman', serif";
 const SANS = "Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
@@ -63,26 +63,27 @@ function layout({ preheader, body }: { preheader: string; body: string }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#071122">
 <meta name="supported-color-schemes" content="dark">
 <title>${escapeHtml(site.name)}</title>
 </head>
-<body style="margin:0;padding:0;background:${C.black};-webkit-text-size-adjust:100%;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.black};">${escapeHtml(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.black};">
+<body style="margin:0;padding:0;background:${C.navy};-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.navy};">${escapeHtml(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${C.navy};">
   <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
       <tr><td style="padding:0 4px 24px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-          <td style="width:40px;height:40px;border:1px solid ${C.gold};border-radius:10px;text-align:center;vertical-align:middle;font-family:${SERIF};font-weight:700;font-size:13px;color:${C.gold};">M&amp;A</td>
-          <td style="padding-left:12px;font-family:${SERIF};font-size:17px;font-weight:600;color:${C.text};">Molina <span style="color:${C.gold};">&amp;</span> Asociados</td>
+          <td style="width:40px;height:40px;border:1px solid ${C.gold};border-radius:10px;text-align:center;vertical-align:middle;font-family:${SERIF};font-weight:700;font-size:13px;color:${C.gold};">JMJ</td>
+          <td style="padding-left:12px;font-family:${SERIF};font-size:17px;font-weight:600;color:${C.text};">JMJ <span style="color:${C.gold};">Contadores</span></td>
         </tr></table>
       </td></tr>
-      <tr><td style="background:${C.carbon};border:1px solid ${C.line};border-top:2px solid ${C.gold};border-radius:16px;padding:36px 32px;">
+      <tr><td style="background:${C.surface};border:1px solid ${C.line};border-top:2px solid ${C.gold};border-radius:16px;padding:36px 32px;">
         ${body}
       </td></tr>
       <tr><td style="padding:24px 4px 0;font-family:${SANS};font-size:12px;line-height:18px;color:${C.muted};">
         ${escapeHtml(site.name)} · ${escapeHtml(site.tagline)}<br>
-        ${escapeHtml(site.contact.address.street)}, ${escapeHtml(site.contact.address.district)}, ${escapeHtml(site.contact.address.city)}
+        ${escapeHtml(site.contact.office)} · ${escapeHtml(site.contact.officeDetail)}
       </td></tr>
     </table>
   </td></tr>
@@ -100,7 +101,7 @@ const p = (t: string) =>
 const button = (href: string, label: string) =>
   `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 4px;"><tr>
     <td style="background:${C.gold};border-radius:999px;">
-      <a href="${escapeHtml(href)}" style="display:inline-block;padding:13px 26px;font-family:${SANS};font-size:14px;font-weight:600;color:${C.black};text-decoration:none;">${escapeHtml(label)}</a>
+      <a href="${escapeHtml(href)}" style="display:inline-block;padding:13px 26px;font-family:${SANS};font-size:14px;font-weight:600;color:${C.navy};text-decoration:none;">${escapeHtml(label)}</a>
     </td></tr></table>`;
 const row = (label: string, valueHtml: string) =>
   `<tr>
@@ -127,7 +128,7 @@ export function internalEmail(lead: LeadEmailData) {
         ${row("Tema", escapeHtml(tema))}
       </table>
       <p style="margin:0 0 8px;font-family:${SANS};font-size:12px;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">Mensaje</p>
-      <div style="margin:0 0 28px;padding:16px 18px;border-left:2px solid ${C.gold};background:${C.black};border-radius:0 10px 10px 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.text};">${nl2br(lead.mensaje)}</div>
+      <div style="margin:0 0 28px;padding:16px 18px;border-left:2px solid ${C.gold};background:${C.navy};border-radius:0 10px 10px 0;font-family:${SANS};font-size:15px;line-height:24px;color:${C.text};">${nl2br(lead.mensaje)}</div>
       ${wa ? button(wa, "Responder por WhatsApp") : button(`mailto:${lead.correo}`, "Responder por correo")}
     `,
   });
@@ -158,7 +159,7 @@ export function confirmationEmail(lead: LeadEmailData) {
       ${h1(`Gracias, ${escapeHtml(firstName)}.`)}
       ${p(`Recibimos tu consulta y un contador de nuestro equipo la está revisando. <strong style="color:${C.text};font-weight:600;">Te responderemos en menos de 24 horas hábiles.</strong>`)}
       ${p("Este es un resumen de lo que nos enviaste:")}
-      <div style="margin:0 0 28px;padding:16px 18px;border-left:2px solid ${C.gold};background:${C.black};border-radius:0 10px 10px 0;font-family:${SANS};font-size:14px;line-height:22px;color:${C.muted};">${nl2br(lead.mensaje)}</div>
+      <div style="margin:0 0 28px;padding:16px 18px;border-left:2px solid ${C.gold};background:${C.navy};border-radius:0 10px 10px 0;font-family:${SANS};font-size:14px;line-height:22px;color:${C.muted};">${nl2br(lead.mensaje)}</div>
       ${p("¿Es urgente? Escríbenos directamente por WhatsApp:")}
       ${button(wa, `WhatsApp ${site.contact.phoneDisplay}`)}
       <p style="margin:24px 0 0;font-family:${SANS};font-size:12px;line-height:18px;color:${C.muted};">Recibes este correo porque completaste el formulario de contacto en nuestra web. Si no fuiste tú, puedes ignorarlo.</p>
@@ -178,7 +179,7 @@ export function confirmationEmail(lead: LeadEmailData) {
     `${site.name} · ${site.tagline}`,
   ].join("\n");
 
-  return { subject: "Recibimos tu consulta · Molina & Asociados", html, text };
+  return { subject: "Recibimos tu consulta · JMJ Contadores", html, text };
 }
 
 /* ───────────── Envío ───────────── */

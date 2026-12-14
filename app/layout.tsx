@@ -29,8 +29,8 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Molina & Asociados | Estudio contable y asesoría tributaria en Perú",
-    template: "%s | Molina & Asociados",
+    default: "JMJ Contadores | Estudio contable y asesoría tributaria en Perú",
+    template: "%s | JMJ Contadores",
   },
   description: site.description,
   keywords: [
@@ -40,15 +40,16 @@ export const metadata: Metadata = {
     "Nuevo RUS",
     "Régimen MYPE Tributario",
     "RER",
+    "outsourcing contable",
+    "outsourcing de planillas",
     "planillas PLAME",
-    "constitución de empresas Perú",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "es_PE",
     siteName: site.name,
-    title: "Molina & Asociados · Estudio contable",
+    title: "JMJ Contadores · Estudio contable",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
@@ -60,7 +61,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: dark)", color: "#071122" },
     { media: "(prefers-color-scheme: light)", color: "#F8F7F4" },
   ],
 };
@@ -73,14 +74,9 @@ const jsonLd = {
   url: site.url,
   telephone: site.contact.phoneDisplay.replace(/\s/g, ""),
   areaServed: { "@type": "Country", name: "Perú" },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.contact.address.street,
-    addressLocality: site.contact.address.district,
-    addressRegion: site.contact.address.city,
-    postalCode: site.contact.address.postalCode,
-    addressCountry: "PE",
-  },
+  // Estudio 100% online: sin dirección física
+  availableLanguage: "es",
+  knowsAbout: ["Asesoría tributaria", "Outsourcing contable", "Outsourcing de planillas"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

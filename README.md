@@ -1,4 +1,4 @@
-# Molina & Asociados · Sitio web (Fase 1: Frontend)
+# JMJ Contadores · Sitio web
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4 + Framer Motion + React Three Fiber.
 
@@ -15,10 +15,10 @@ Requisitos: Node.js 20.9 o superior.
 
 ## Dónde editar el contenido
 
-Todo el texto vive en **`lib/site.ts`**: datos de contacto, servicios, **precios de los planes**, pasos y preguntas frecuentes. No hace falta tocar los componentes.
+Todo el texto vive en **`lib/site.ts`**: datos de contacto, servicios, planes, pasos y preguntas frecuentes. No hace falta tocar los componentes.
 
 - Para mostrar un correo en Contacto, completa `site.contact.email`.
-- Los precios son referenciales: cámbialos en `plans[].price`.
+- Los planes no muestran precios ("Consultar plan"); cada uno lleva al formulario con el plan preseleccionado.
 
 ## Estructura
 
