@@ -1,89 +1,70 @@
-import { ArrowUpRight, Clock, Globe, Handshake, Mail, MessageCircle, type LucideIcon } from "lucide-react";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { Reveal } from "@/components/ui/Reveal";
-import { Container, SectionHeading } from "@/components/ui/SectionHeading";
-import { site, whatsappHref } from "@/lib/site";
+import { Accordion } from "@/components/ui/Accordion";
+import { Chapter } from "@/components/ui/Chapter";
+import { Container } from "@/components/ui/SectionHeading";
+import { ease } from "@/lib/motion";
+import { faqs, steps } from "@/lib/site";
+import { ContactChannels } from "./ContactChannels";
 
-type Item = { icon: LucideIcon; label: string; value: string; detail?: string; href?: string; external?: boolean };
-
+/** Capítulo 05 · Cómo trabajamos, preguntas frecuentes, atención directa y formulario. */
 export function Contact() {
-  const { contact } = site;
-
-  const items: Item[] = [
-    {
-      icon: MessageCircle,
-      label: "WhatsApp",
-      value: contact.phoneDisplay,
-      detail: "Escríbenos o llámanos",
-      href: whatsappHref(),
-      external: true,
-    },
-    ...(contact.email
-      ? [{ icon: Mail, label: "Correo", value: contact.email, href: `mailto:${contact.email}` } satisfies Item]
-      : []),
-    { icon: Globe, label: "Oficina", value: contact.office, detail: contact.officeDetail },
-    { icon: Handshake, label: "Reuniones presenciales", value: contact.inPerson },
-    { icon: Clock, label: "Tiempo de respuesta", value: contact.responseTime },
-  ];
+  const reduce = useReducedMotion();
+  const rise = (delay = 0) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "0px 0px -10% 0px" },
+    transition: { duration: 0.8, ease: ease.out, delay },
+  });
 
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className="border-t border-line bg-surface-2 py-24 sm:py-32">
-      <Container>
-        <SectionHeading
-          id="contacto-title"
-          eyebrow="Hablemos"
-          title="Agenda tu diagnóstico gratuito"
-          lead="Cuéntanos sobre tu empresa y te respondemos en menos de 24 horas hábiles."
-        />
+    <section aria-labelledby="cierre-title" className="pb-24 pt-20 sm:pb-32 sm:pt-28">
+      <Container className="flex flex-col gap-16 sm:gap-20">
+        <h2 id="cierre-title" className="sr-only">
+          Cómo trabajamos, preguntas y contacto
+        </h2>
 
-        {/* items-stretch: la columna de datos toma la altura del formulario, sin huecos */}
-        <div className="mt-14 grid items-stretch gap-6 sm:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-          {/* Formulario primero en móvil: es la acción principal */}
-          <Reveal className="lg:order-2">
-            <div className="h-full rounded-3xl border border-line bg-surface p-5 shadow-card sm:p-8 lg:p-10">
-              <ContactForm />
+        {/* Cómo trabajamos: línea de 3 pasos */}
+        <motion.ol
+          id="proceso"
+          {...rise()}
+          aria-label="Cómo trabajamos"
+          className="hud grid divide-y divide-[rgb(202_154_86/0.2)] border-y border-[rgb(202_154_86/0.25)] md:grid-cols-3 md:divide-x md:divide-y-0"
+        >
+          {steps.map((st, i) => (
+            <li key={st.title} className="flex flex-col gap-2 p-6 sm:p-8">
+              <span className="font-mono text-[0.8125rem] tabular-nums text-accent-text">PASO 0{i + 1}</span>
+              <h3 className="font-serif text-xl font-semibold text-fg">{st.title}</h3>
+              <p className="text-sm leading-relaxed text-muted">{st.text}</p>
+              <p className="mt-2 text-xs text-subtle">
+                Entregable: <span className="text-fg/85">{st.deliverable}</span>
+              </p>
+            </li>
+          ))}
+        </motion.ol>
+
+        {/* FAQ + atención directa · formulario */}
+        <div id="contacto" className="grid items-start gap-8 lg:grid-cols-12">
+          <motion.div
+            id="faq"
+            {...rise()}
+            className="hud flex flex-col gap-8 rounded-sm border border-[rgb(202_154_86/0.25)] p-6 sm:p-8 lg:col-span-5"
+          >
+            <div>
+              <Chapter n="05" label="Preguntas y contacto" className="mb-3" />
+              <h3 className="mb-5 font-serif text-[1.625rem] font-semibold leading-tight text-fg">Oficina Online y atención directa</h3>
+              <Accordion items={faqs} defaultOpen={2} />
             </div>
-          </Reveal>
+            <ContactChannels />
+          </motion.div>
 
-          <Reveal delay={0.08} className="lg:order-1">
-            <ul className="flex h-full flex-col gap-px overflow-hidden rounded-3xl border border-line bg-line">
-              {items.map(({ icon: Icon, label, value, detail, href, external }) => {
-                const content = (
-                  <>
-                    <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line-gold bg-[rgb(202_154_86/0.06)] text-accent-text">
-                      <Icon className="size-[18px]" strokeWidth={1.75} aria-hidden />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-medium uppercase tracking-[0.14em] text-subtle">{label}</span>
-                      <span className="mt-1 block text-[0.9875rem] font-medium text-fg">{value}</span>
-                      {detail && <span className="mt-0.5 block text-sm text-muted">{detail}</span>}
-                    </span>
-                    {href && (
-                      <ArrowUpRight
-                        className="size-4 shrink-0 text-subtle transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-text"
-                        aria-hidden
-                      />
-                    )}
-                  </>
-                );
-                return (
-                  <li key={label} className="flex flex-1 bg-surface">
-                    {href ? (
-                      <a
-                        href={href}
-                        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="group flex w-full items-center gap-4 p-5 transition-colors hover:bg-[rgb(202_154_86/0.05)] sm:px-6"
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <div className="flex w-full items-center gap-4 p-5 sm:px-6">{content}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </Reveal>
+          <motion.div {...rise(0.08)} className="hud rounded-sm border border-[rgb(202_154_86/0.25)] p-5 sm:p-8 lg:col-span-7">
+            <h3 className="font-serif text-[1.625rem] font-semibold leading-tight text-fg">Agenda tu diagnóstico gratuito</h3>
+            <p className="mb-7 mt-2 text-sm text-muted">Cuéntanos sobre tu empresa y te respondemos en menos de 24 horas hábiles.</p>
+            <ContactForm />
+          </motion.div>
         </div>
       </Container>
     </section>

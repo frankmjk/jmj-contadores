@@ -103,21 +103,21 @@ export function MobileSheet({ open, onClose, active }: Props) {
               opacity: reduce ? 0 : 1,
               transition: { duration: duration.sheetOut, ease: ease.drawer },
             }}
-            className="glass absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-[28px] border-t border-line-gold px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_60px_-20px_rgb(2_8_20/0.7)] [background:color-mix(in_oklab,var(--surface)_92%,transparent)]"
+            className="glass absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-sm border-t border-line-gold px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_60px_-20px_rgb(2_8_20/0.7)] [background:color-mix(in_oklab,var(--surface)_92%,transparent)]"
           >
             <div className="flex justify-center pb-2" aria-hidden>
               <span className="h-1.5 w-11 rounded-full bg-[color-mix(in_oklab,var(--fg)_22%,transparent)]" />
             </div>
 
             <div className="flex items-center justify-between">
-              <p className="eyebrow">Menú</p>
+              <p className="font-serif text-lg font-semibold text-fg">Menú</p>
               <div className="flex items-center gap-1">
                 <ThemeToggle />
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Cerrar menú"
-                  className="pressable grid size-11 place-items-center rounded-full text-fg"
+                  className="pressable grid size-11 place-items-center rounded-sm text-fg"
                 >
                   <X className="size-5" strokeWidth={1.75} />
                 </button>
@@ -139,9 +139,12 @@ export function MobileSheet({ open, onClose, active }: Props) {
                       href={`#${item.id}`}
                       onClick={go}
                       aria-current={active === item.id ? "true" : undefined}
-                      className="pressable flex min-h-14 items-center justify-between font-serif text-[1.375rem] font-semibold text-fg"
+                      className="pressable flex min-h-14 items-center justify-between gap-4 text-fg"
                     >
-                      <span className={cn(active === item.id && "text-accent-text")}>{item.label}</span>
+                      <span className="flex items-baseline gap-4">
+                        <span className="font-mono text-sm tabular-nums text-accent-text">{item.n} /</span>
+                        <span className={cn("font-serif text-[1.375rem] font-semibold", active === item.id && "text-accent-text")}>{item.long}</span>
+                      </span>
                       <ArrowRight className="size-4 text-subtle" strokeWidth={1.75} aria-hidden />
                     </a>
                   </motion.li>

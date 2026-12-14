@@ -1,110 +1,87 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BadgeCheck } from "lucide-react";
-import dynamic from "next/dynamic";
-import { useTheme } from "next-themes";
 import { ButtonLink } from "@/components/ui/Button";
+import { Chapter } from "@/components/ui/Chapter";
 import { Counter } from "@/components/ui/Counter";
 import { Container } from "@/components/ui/SectionHeading";
-import { useFinePointer, useMediaQuery } from "@/hooks/useMediaQuery";
 import { ease } from "@/lib/motion";
-import { metrics, site } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { handleAnchorClick } from "@/lib/scroll";
 
-// Three.js solo se descarga en el cliente y después del contenido crítico
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
-
-const item = (delay: number, reduce: boolean | null) => ({
-  initial: { opacity: 0, y: reduce ? 0 : 20, filter: reduce ? "none" : "blur(6px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+const rise = (delay: number, reduce: boolean | null) => ({
+  initial: { opacity: 0, y: reduce ? 0 : 18 },
+  animate: { opacity: 1, y: 0 },
   transition: { duration: 0.9, ease: ease.out, delay },
 });
 
+/** Capítulo 01 · Hero monumental sobre el astrolabio 3D (que vive a la derecha, en el fondo). */
 export function Hero() {
   const reduce = useReducedMotion();
-  const fine = useFinePointer();
-  const desktop = useMediaQuery("(min-width: 1024px)");
-  const tablet = useMediaQuery("(min-width: 640px)");
-  const { resolvedTheme } = useTheme();
-  const density = desktop ? 1 : tablet ? 0.6 : 0.38;
 
   return (
     <section
+      id="inicio"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col pt-[calc(var(--header-h)+env(safe-area-inset-top)+2.5rem)]"
+      className="relative flex min-h-[100svh] flex-col justify-between pb-12 pt-[calc(var(--header-h)+env(safe-area-inset-top)+3.5rem)]"
     >
-      {/* Fondo: halo dorado estático (también es el fallback si WebGL no está disponible) */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
-        <div className="absolute right-[-20%] top-[8%] size-[min(110vw,900px)] rounded-full bg-[radial-gradient(closest-side,rgb(202_154_86/0.16),transparent)] lg:right-[-6%] dark:bg-[radial-gradient(closest-side,rgb(38_70_132/0.42),rgb(202_154_86/0.05)_60%,transparent)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg" />
-      </div>
+      <Container className="my-auto">
+        <div className="flex max-w-4xl flex-col gap-6">
+          <motion.div {...rise(0.1, reduce)}>
+            <Chapter n="01" label="Firma contable y tributaria · Perú" />
+          </motion.div>
 
-      {/* Escena 3D: a la derecha en escritorio; detrás y atenuada en móvil */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -z-10 opacity-45 [mask-image:radial-gradient(closest-side,#000_55%,transparent)] max-lg:right-[-35%] max-lg:top-[4%] max-lg:size-[min(120vw,640px)] lg:inset-y-0 lg:left-[44%] lg:right-[-4%] lg:opacity-100 lg:[mask-image:radial-gradient(closest-side,#000_70%,transparent)]"
-      >
-        <HeroScene density={density} light={resolvedTheme === "light"} reduced={!!reduce} interactive={fine} />
-      </div>
-
-      <Container className="relative z-10 flex flex-1 flex-col justify-center pb-10">
-        <div className="max-w-[40rem] lg:max-w-[44rem]">
-          <motion.p {...item(0.15, reduce)} className="eyebrow">
-            {site.tagline}
-          </motion.p>
-
-          <motion.h1 {...item(0.25, reduce)} id="hero-title" className="type-display mt-6 font-semibold text-fg">
-            Tu contabilidad, en <span className="text-accent-text">manos expertas</span>.
+          <motion.h1 {...rise(0.2, reduce)} id="hero-title" className="type-display text-balance font-serif font-semibold text-fg">
+            Tu contabilidad,{" "}
+            <motion.span
+              initial={{ opacity: 0, filter: reduce ? "none" : "blur(8px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              transition={{ duration: 1.1, ease: ease.out, delay: 0.45 }}
+              className="italic text-accent-text"
+            >
+              en manos expertas.
+            </motion.span>
           </motion.h1>
 
-          <motion.p {...item(0.38, reduce)} className="type-lead mt-6 max-w-[34rem] text-muted">
-            Asesoría tributaria, outsourcing contable y outsourcing de planillas para pymes y emprendedores en Perú
-            que quieren crecer sin sorpresas ni multas de SUNAT.
+          <motion.p {...rise(0.35, reduce)} className="type-lead max-w-2xl text-pretty text-muted">
+            Asesoría tributaria, outsourcing contable y outsourcing de planillas para pymes y emprendedores en Perú que
+            quieren crecer sin sorpresas ni multas de SUNAT.
           </motion.p>
 
-          <motion.div {...item(0.5, reduce)} className="mt-9 flex flex-col gap-3 min-[420px]:flex-row">
-            <ButtonLink href="#contacto" size="lg" className="w-full min-[420px]:w-auto">
-              Agenda una consulta gratuita
-              <ArrowRight className="size-4" strokeWidth={2} aria-hidden />
+          <motion.div {...rise(0.5, reduce)} className="flex flex-wrap items-center gap-x-8 gap-y-5 pt-2">
+            <ButtonLink href="#contacto" size="lg" data-magnetic className="px-8">
+              Agendar diagnóstico
             </ButtonLink>
-            <ButtonLink href="#servicios" variant="outline" size="lg" className="w-full min-[420px]:w-auto">
-              Ver servicios
-            </ButtonLink>
+            <a
+              href="#servicios"
+              onClick={handleAnchorClick}
+              className="inline-flex min-h-11 items-center border-b border-[rgb(202_154_86/0.4)] font-mono text-[0.8125rem] uppercase tracking-[0.02em] text-fg transition-colors hover:border-accent hover:text-accent-text"
+            >
+              Explorar servicios →
+            </a>
           </motion.div>
         </div>
       </Container>
 
-      {/* Barra de métricas */}
-      <Container className="relative z-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
-        <motion.ul
-          {...item(0.65, reduce)}
-          aria-label="Datos del estudio"
-          className="grid grid-cols-2 rounded-2xl border border-line bg-[color-mix(in_oklab,var(--surface)_55%,transparent)] backdrop-blur-md sm:max-w-3xl sm:grid-cols-[1fr_1fr_1.6fr]"
+      {/* Barra de 1px con las 3 métricas */}
+      <Container className="pt-12">
+        <motion.dl
+          {...rise(0.7, reduce)}
+          className="hud grid grid-cols-1 divide-y divide-[rgb(202_154_86/0.2)] border-y border-[rgb(202_154_86/0.25)] md:grid-cols-3 md:divide-x md:divide-y-0"
         >
-          {metrics.map((m, i) => (
-            <li
-              key={m.label}
-              className={cn(
-                "flex min-w-0 flex-col gap-1.5 border-line px-4 py-4 sm:px-6 sm:py-5",
-                i === 1 && "border-l",
-                i === 2 && "col-span-2 border-t sm:col-span-1 sm:border-l sm:border-t-0",
-              )}
-            >
-              <span className="type-metric flex items-center gap-1.5 font-serif font-semibold text-accent-text">
-                {"value" in m ? (
-                  <Counter value={m.value} prefix={m.prefix} suffix={m.suffix} />
-                ) : (
-                  <>
-                    <span className="text-[0.82em]">{m.text}</span>
-                    <BadgeCheck className="hidden size-5 shrink-0 sm:block" strokeWidth={1.75} aria-hidden />
-                  </>
-                )}
+          {[
+            { n: "01", node: <><Counter value={10} /> años de experiencia</> },
+            { n: "02", node: <><Counter value={100} suffix="%" /> atención remota</> },
+            { n: "03", node: <>Vencimiento de obligaciones tributarias - SUNAT</> },
+          ].map((m) => (
+            <div key={m.n} className="flex items-baseline justify-between gap-4 px-6 py-6">
+              <dt className="sr-only">Dato {m.n}</dt>
+              <dd className="font-serif text-xl font-semibold text-fg">{m.node}</dd>
+              <span aria-hidden className="font-mono text-[0.8125rem] tabular-nums text-accent-text">
+                {m.n}
               </span>
-              <span className="text-[0.75rem] leading-snug text-muted sm:text-sm">{m.label}</span>
-            </li>
+            </div>
           ))}
-        </motion.ul>
+        </motion.dl>
       </Container>
     </section>
   );

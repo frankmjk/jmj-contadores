@@ -9,7 +9,7 @@ type Variant = "primary" | "outline" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "pressable relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans font-medium disabled:pointer-events-none disabled:opacity-60";
+  "pressable relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-sm font-sans font-medium disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
   primary:

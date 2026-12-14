@@ -1,6 +1,6 @@
 # JMJ Contadores · Sitio web
 
-Next.js (App Router) + TypeScript + Tailwind CSS v4 + Framer Motion + React Three Fiber.
+Next.js (App Router) + TypeScript + Tailwind CSS v4 + Framer Motion.
 
 ## Cómo ejecutarlo
 
@@ -27,9 +27,10 @@ app/            layout (fuentes, SEO, JSON-LD), page, estilos globales, /api/con
 components/
   layout/       Header, MobileSheet (menú inferior arrastrable), ThemeToggle, ScrollProgress, WhatsAppButton, Footer
   sections/     Hero, Services, Pricing, Process, Faq, Contact
-  three/        HeroScene (Three.js, carga diferida)
+  hero/         ComplianceBoard (tablero de cumplimiento interactivo, datos de ejemplo)
+  services/     Schemas (esquemas SVG: planeamiento, cuenta T, flujo de planillas)
   forms/        ContactForm
-  ui/           Button, SpotlightCard, Reveal, Counter, Accordion, SectionHeading
+  ui/           Button, SpotlightCard, Reveal, Counter, Accordion, SectionHeading, DoubleRule
 lib/            site.ts (contenido), motion.ts, contact-schema.ts (Zod), utils
   server/       supabase.ts, emails.ts (plantillas + envío), rate-limit.ts, request.ts
 supabase/       schema.sql
@@ -39,7 +40,8 @@ hooks/          useMediaQuery
 ## Decisiones clave
 
 - **Fuentes:** Lora e Inter (Google Fonts) están autoalojadas en `app/fonts` con `next/font/local`, así que no hacen peticiones externas y no provocan saltos de layout.
-- **Escena 3D:** se descarga solo en el cliente. En móvil reduce las partículas (~38 %) y la resolución. Se pausa cuando sale de pantalla o la pestaña está oculta, y si los FPS caen baja el DPR. Con `prefers-reduced-motion` se renderiza estática.
+- **Dirección de arte "Libro Mayor":** fondo de papel contable columnar (`.ledger-paper`) y el doble subrayado contable (`DoubleRule`) como firma visual. El tablero del hero y los esquemas de servicios usan **datos ilustrativos** rotulados como tales.
+- **Horario de WhatsApp:** `site.contact.hours` en `lib/site.ts` define el estado "Disponible ahora" (hora de Lima).
 - **Movimiento:** usa curvas propias (`--ease-out`, `--ease-drawer`) y el efecto `scale(0.97)` al presionar. Los efectos de hover solo se activan con un puntero preciso (`hover: hover`). `MotionConfig reducedMotion="user"` cubre todo el sitio.
 - **Responsive:** el hero usa `100svh`/`100dvh`, la tipografía es fluida con `clamp()` y `overflow-x-clip` evita el scroll lateral. Las áreas táctiles miden 44 px o más y se respetan las zonas seguras de iOS.
 

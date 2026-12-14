@@ -22,18 +22,23 @@ export const site = {
     /** Reuniones presenciales: siempre previa coordinación y en la oficina del cliente */
     inPerson: "Previa coordinación, en la oficina del cliente",
     responseTime: "Respuesta en menos de 24 horas hábiles",
+    /**
+     * Horario de atención por WhatsApp (hora de Lima). Define el estado "Disponible ahora".
+     * days: 1 = lunes … 7 = domingo. ⚠️ Confírmalo con el estudio.
+     */
+    hours: { days: [1, 2, 3, 4, 5], open: 9, close: 18, label: "Lunes a viernes, 9:00 a 18:00" },
   },
 } as const;
 
 export const whatsappHref = (text = "Hola, quisiera agendar una consulta con JMJ Contadores.") =>
   `https://wa.me/${site.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
+/** Navegación por capítulos (arquitectura Stitch). El 01 es el hero. */
 export const nav = [
-  { id: "servicios", label: "Servicios" },
-  { id: "planes", label: "Planes" },
-  { id: "proceso", label: "Cómo trabajamos" },
-  { id: "faq", label: "Preguntas" },
-  { id: "contacto", label: "Contacto" },
+  { id: "sunat", n: "02", label: "SUNAT", long: "Consola SUNAT" },
+  { id: "servicios", n: "03", label: "Servicios", long: "Servicios" },
+  { id: "planes", n: "04", label: "Planes", long: "Planes" },
+  { id: "contacto", n: "05", label: "Contacto", long: "Contacto" },
 ] as const;
 
 export type SectionId = (typeof nav)[number]["id"];
@@ -140,14 +145,17 @@ export const steps = [
   {
     title: "Diagnóstico gratuito",
     text: "Revisamos tu situación tributaria y contable actual, y detectamos riesgos y oportunidades. Sin costo.",
+    deliverable: "Informe de diagnóstico",
   },
   {
     title: "Plan a medida",
     text: "Te proponemos el régimen, el servicio y el plan de trabajo que tu empresa realmente necesita.",
+    deliverable: "Propuesta y plan de trabajo",
   },
   {
     title: "Acompañamiento continuo",
     text: "Gestionamos tu contabilidad mes a mes y te avisamos antes de cada vencimiento del cronograma SUNAT.",
+    deliverable: "Reporte mensual y alertas de vencimiento",
   },
 ];
 
@@ -180,3 +188,18 @@ export const contactTopics = [
   ...plans.map((p) => ({ value: `plan:${p.id}`, label: `Plan ${p.name} · ${p.regime.split(" · ")[0]}` })),
   { value: "otro", label: "Otro" },
 ];
+
+/* ──────────────────────────────────────────────────────────────
+   Tablero de cumplimiento del Hero: DATOS DE EJEMPLO.
+   Se muestran rotulados como ilustrativos; no son fechas oficiales.
+   ────────────────────────────────────────────────────────────── */
+export const demoBoard = {
+  company: "Empresa Ejemplo S.A.C.",
+  /** Día de vencimiento ilustrativo según el último dígito del RUC (0–9). */
+  dueDayByDigit: [14, 15, 16, 17, 18, 21, 22, 23, 24, 25],
+  obligations: [
+    { name: "IGV y Renta mensual", form: "PDT 621", status: "Declarado" },
+    { name: "Planilla electrónica", form: "PLAME", status: "Declarado" },
+    { name: "Registros de compras y ventas", form: "SIRE", status: "Al día" },
+  ],
+};

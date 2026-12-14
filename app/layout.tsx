@@ -9,10 +9,22 @@ const lora = localFont({
   src: [
     { path: "./fonts/lora-latin-600-normal.woff2", weight: "600", style: "normal" },
     { path: "./fonts/lora-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/lora-latin-600-italic.woff2", weight: "600", style: "italic" },
   ],
   variable: "--font-lora",
   display: "swap",
   fallback: ["Georgia", "serif"],
+});
+
+/* IBM Plex Mono: solo para cifras y códigos de la consola de cumplimiento */
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-plex-mono",
+  display: "swap",
+  fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
 });
 
 const inter = localFont({
@@ -81,7 +93,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-PE" className={`${lora.variable} ${inter.variable} dark`} suppressHydrationWarning>
+    <html lang="es-PE" className={`${lora.variable} ${inter.variable} ${plexMono.variable} dark`} suppressHydrationWarning>
       <body>
         <Providers>{children}</Providers>
         <script

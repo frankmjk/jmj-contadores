@@ -43,18 +43,17 @@ export function Header() {
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: ease.out, delay: 0.1 }}
-        className="fixed inset-x-0 top-0 z-50 pt-[max(0.75rem,env(safe-area-inset-top))]"
+        className={cn(
+          // Barra HUD de Stitch: vidrio azul noche con filete dorado al 20 %
+          "fixed inset-x-0 top-0 z-50 border-b border-[rgb(202_154_86/0.2)] pt-[env(safe-area-inset-top)] backdrop-blur-2xl transition-[background-color] duration-300",
+          scrolled
+            ? "bg-[rgb(6_16_33/0.78)] [.light_&]:bg-[rgb(248_247_244/0.88)]"
+            : "bg-[rgb(6_16_33/0.5)] [.light_&]:bg-[rgb(248_247_244/0.6)]",
+        )}
       >
-        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8">
-          <div
-            className={cn(
-              "flex h-[var(--header-h)] items-center justify-between gap-3 rounded-full border pl-2.5 pr-1.5 transition-[background-color,border-color,box-shadow] duration-300 sm:pl-3 sm:pr-2",
-              scrolled
-                ? "glass border-line shadow-[0_12px_40px_-16px_rgb(2_8_20/0.5)]"
-                : "border-transparent bg-transparent",
-            )}
-          >
-            <a href="#main" onClick={handleAnchorClick} className="pressable flex min-h-11 items-center gap-3 rounded-full pr-2" aria-label={`${site.name}, inicio`}>
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="flex h-[var(--header-h)] items-center justify-between gap-3">
+            <a href="#main" onClick={handleAnchorClick} className="flex min-h-11 items-center gap-3 pr-2" aria-label={`${site.name}, inicio`}>
               <Monogram />
               <span className="hidden font-serif text-[1.0625rem] font-semibold tracking-tight text-fg min-[360px]:inline">
                 JMJ <span className="text-accent-text">Contadores</span>
@@ -62,7 +61,7 @@ export function Header() {
             </a>
 
             <nav aria-label="Principal" className="hidden lg:block">
-              <ul className="flex items-center gap-1">
+              <ul className="flex items-center gap-2">
                 {nav.map((item) => {
                   const isActive = active === item.id;
                   return (
@@ -72,18 +71,21 @@ export function Header() {
                         onClick={handleAnchorClick}
                         aria-current={isActive ? "true" : undefined}
                         className={cn(
-                          "relative flex h-11 items-center rounded-full px-4 text-sm font-medium transition-colors duration-200",
-                          isActive ? "text-fg" : "text-muted hover:text-fg",
+                          "relative flex h-[var(--header-h)] items-center px-3 font-mono text-[0.8125rem] uppercase tabular-nums tracking-[0.02em] transition-colors duration-200",
+                          isActive ? "text-accent-text" : "text-muted hover:text-accent-text",
                         )}
                       >
                         {isActive && (
                           <motion.span
-                            layoutId="nav-pill"
-                            className="absolute inset-0 rounded-full border border-line-gold bg-[rgb(202_154_86/0.08)]"
-                            transition={{ type: "spring", duration: 0.45, bounce: 0.15 }}
+                            layoutId="nav-rule"
+                            // Indicador: filete dorado que se apoya sobre el borde inferior de la barra
+                            className="absolute inset-x-4 -bottom-px h-px bg-accent"
+                            transition={{ type: "spring", duration: 0.45, bounce: 0.1 }}
                           />
                         )}
-                        <span className="relative">{item.label}</span>
+                        <span className="relative">
+                          {item.n} / {item.label}
+                        </span>
                       </a>
                     </li>
                   );
@@ -93,7 +95,7 @@ export function Header() {
 
             <div className="flex items-center gap-1">
               <ThemeToggle />
-              <ButtonLink href="#contacto" size="sm" className="hidden sm:inline-flex">
+              <ButtonLink href="#contacto" size="sm" data-magnetic className="hidden sm:inline-flex">
                 Agenda una consulta
               </ButtonLink>
               <button
@@ -103,7 +105,7 @@ export function Header() {
                 aria-label="Abrir menú"
                 aria-expanded={open}
                 aria-controls="mobile-sheet"
-                className="pressable grid size-11 place-items-center rounded-full text-fg lg:hidden"
+                className="pressable grid size-11 place-items-center rounded-sm text-fg lg:hidden"
               >
                 <Menu className="size-5" strokeWidth={1.75} />
               </button>

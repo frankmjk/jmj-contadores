@@ -26,7 +26,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       title={isDark ? "Modo claro" : "Modo oscuro"}
       className={cn(
-        "pressable relative grid size-11 place-items-center overflow-hidden rounded-full text-muted hover:text-accent-text",
+        "pressable relative grid size-11 place-items-center overflow-hidden rounded-sm text-muted hover:text-accent-text",
         className,
       )}
     >

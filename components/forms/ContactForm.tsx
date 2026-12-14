@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import { Check, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { validateField, type ContactField, type ContactInput } from "@/lib/contact-schema";
@@ -137,7 +137,7 @@ export function ContactForm() {
             transition={{ duration: 0.45, ease: ease.out }}
             className="flex min-h-[28rem] flex-col items-center justify-center px-2 text-center outline-none"
           >
-            <span className="grid size-16 place-items-center rounded-full border border-accent bg-[rgb(202_154_86/0.1)] text-accent-text shadow-[0_0_0_8px_rgb(202_154_86/0.06)]">
+            <span className="grid size-16 place-items-center rounded-sm border border-accent bg-[rgb(202_154_86/0.1)] text-accent-text shadow-[0_0_0_8px_rgb(202_154_86/0.06)]">
               <Check className="size-7" strokeWidth={2} aria-hidden />
             </span>
             <h3 className="type-h3 mt-6 font-semibold text-fg">¡Mensaje recibido!</h3>
@@ -212,7 +212,7 @@ export function ContactForm() {
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
+                  className="flex items-start gap-2 rounded-sm border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300"
                 >
                   <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                   {serverError} Inténtalo de nuevo o escríbenos por WhatsApp.
@@ -224,7 +224,7 @@ export function ContactForm() {
               <p className="text-xs leading-relaxed text-subtle sm:max-w-[16rem]">
                 Usamos tus datos solo para responder tu consulta.
               </p>
-              <Button type="submit" size="lg" disabled={status === "submitting"} className="w-full sm:w-auto sm:min-w-52" aria-live="polite">
+              <Button type="submit" size="lg" data-magnetic disabled={status === "submitting"} className="w-full sm:w-auto sm:min-w-52" aria-live="polite">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={status === "submitting" ? "sending" : "send"}
@@ -242,7 +242,6 @@ export function ContactForm() {
                     ) : (
                       <>
                         Enviar mensaje
-                        <ArrowRight className="size-4" strokeWidth={2} aria-hidden />
                       </>
                     )}
                   </motion.span>
@@ -257,7 +256,7 @@ export function ContactForm() {
 }
 
 const inputCls =
-  "peer h-12 w-full rounded-xl border border-line bg-bg/60 px-4 text-[1rem] text-fg placeholder:text-subtle/80 transition-[border-color,box-shadow,background-color] duration-200 hover:border-line-gold focus:border-accent focus:bg-bg focus:outline-none focus:ring-4 focus:ring-[rgb(202_154_86/0.15)] data-[state=error]:border-red-500/60 data-[state=error]:focus:ring-red-500/15 data-[state=ok]:border-line-gold";
+  "peer h-12 w-full rounded-sm border border-[rgb(202_154_86/0.25)] bg-[var(--field)] px-4 text-[1rem] text-fg placeholder:text-subtle/70 transition-[border-color,box-shadow] duration-200 hover:border-[rgb(202_154_86/0.5)] focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent data-[state=error]:border-red-500/60 data-[state=error]:focus:ring-red-500/15 data-[state=ok]:border-line-gold";
 
 function Field({
   label,
